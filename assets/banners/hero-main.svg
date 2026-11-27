@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="heroBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1A1820"/>
+      <stop offset="55%" stop-color="#0E0D0F"/>
+      <stop offset="100%" stop-color="#2a2230"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="70%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#C9A876" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#C9A876" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bottleGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C9A876" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#D4A5A0" stop-opacity="0.45"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#heroBg)"/>
+  <rect width="1920" height="1080" fill="url(#glow)"/>
+  <!-- Botella grande decorativa -->
+  <g transform="translate(1280,180)">
+    <rect x="0" y="0" width="240" height="140" rx="14" fill="#C9A876" opacity="0.85"/>
+    <rect x="60" y="130" width="120" height="90" fill="#C9A876" opacity="0.55"/>
+    <rect x="-40" y="210" width="320" height="620" rx="28" fill="url(#bottleGrad)" stroke="#C9A876" stroke-width="2" stroke-opacity="0.4"/>
+    <rect x="0" y="480" width="240" height="170" rx="6" fill="#F5F0E8" opacity="0.9"/>
+  </g>
+  <!-- Líneas decorativas -->
+  <line x1="0" y1="540" x2="1920" y2="540" stroke="#C9A876" stroke-opacity="0.06" stroke-width="1"/>
+</svg>

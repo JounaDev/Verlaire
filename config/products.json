@@ -1,0 +1,488 @@
+[
+  {
+    "id": 1,
+    "name": "Noir Absolu",
+    "brand": "Maison Verlaine",
+    "category": "mujer",
+    "price": 289000,
+    "stock": 12,
+    "description": "Una fragancia intensa y envolvente que combina notas de oud, cuero y vetiver. Noir Absolu es la firma olfativa de quien no necesita anunciarse: simplemente deja una estela inolvidable.",
+    "notes": [
+      "Oud",
+      "Cuero",
+      "Vetiver",
+      "Pimienta negra"
+    ],
+    "image": "assets/perfumes/Nep.webp",
+    "images": [
+      "assets/perfumes/noir-absolu.svg",
+      "assets/perfumes/noir-absolu-2.svg",
+      "assets/perfumes/noir-absolu-3.svg"
+    ],
+    "size": "100ml",
+    "featured": true
+  },
+  {
+    "id": 2,
+    "name": "Velvet Rose",
+    "brand": "Maison Verlaine",
+    "category": "mujer",
+    "price": 1926900,
+    "stock": 8,
+    "description": "Un bouquet floral sofisticado donde la rosa búlgara se entrelaza con jazmín y un fondo cálido de ámbar y vainilla. Elegancia atemporal en cada aplicación.",
+    "notes": [
+      "Rosa búlgara",
+      "Jazmín",
+      "Ámbar",
+      "Vainilla"
+    ],
+    "image": "assets/perfumes/velvet.webp",
+    "images": [
+      "assets/perfumes/velvet.webp",
+      "assets/perfumes/velvet-rose-2.svg"
+    ],
+    "size": "90ml",
+    "featured": true
+  },
+  {
+    "id": 3,
+    "name": "Ariana Grande ",
+    "brand": "Thank you U Next",
+    "category": "mujer",
+    "price": 329900,
+    "stock": 25,
+    "description": "Una fragancia ligera y juguetona, fresca como una mañana de primavera. Notas cítricas y florales suaves, formulada con ingredientes hipoalergénicos pensados para la piel infantil.",
+    "notes": [
+      "Mandarina",
+      "Flor de azahar",
+      "Almizcle blanco"
+    ],
+    "image": "assets/perfumes/ari1.webp",
+    "images": [
+      "assets/perfumes/ari1.webp"
+    ],
+    "size": "50ml",
+    "featured": true,
+    "musicMatch": {
+      "enabled": true,
+      "song": "Nombre canción",
+      "artist": "Artista",
+      "spotifyEmbedUrl": "https://open.spotify.com/embed/track/3e9HZxeyfWwjeyPAMmWSSQ?utm_source=generator&si=8cd14ef6f52848a7"
+    }
+  },
+  {
+    "id": 4,
+    "name": "Ariana Grande ",
+    "brand": "Cloude",
+    "category": "mujer",
+    "price": 339900,
+    "stock": 15,
+    "description": "Inspirada en las herrerías nocturnas, esta fragancia ahumada combina madera de cedro, incienso y un toque metálico de cardamomo. Para hombres que dejan huella sin decir una palabra.",
+    "notes": [
+      "Cedro",
+      "Incienso",
+      "Cardamomo",
+      "Ámbar gris"
+    ],
+    "image": "assets/perfumes/ari2.webp",
+    "images": [
+      "assets/perfumes/ari2.webp",
+      "assets/perfumes/iron-smoke-2.svg"
+    ],
+    "size": "100ml",
+    "featured": false,
+    "musicMatch": {
+      "enabled": true,
+      "song": "Nombre canción",
+      "artist": "Artista",
+      "spotifyEmbedUrl" : "https://open.spotify.com/embed/track/3UoULw70kMsiVXxW0L3A33?utm_source=generator&si=fa7621343e0e46fa" 
+    }
+  },
+  {
+    "id": 5,
+    "name": "Lumière Blanche",
+    "brand": "Maison Verlaine",
+    "category": "mujer",
+    "price": 298000,
+    "stock": 10,
+    "description": "Pura luz en forma de fragancia. Flor de loto, almizcle blanco y un toque de bergamota crean una composición etérea, perfecta para el día a día y ocasiones especiales.",
+    "notes": [
+      "Flor de loto",
+      "Bergamota",
+      "Almizcle blanco",
+      "Sándalo"
+    ],
+    "image": "assets/perfumes/lumiere-blanche.svg",
+    "images": [
+      "assets/perfumes/lumiere-blanche.svg",
+      "assets/perfumes/lumiere-blanche-2.svg"
+    ],
+    "size": "100ml",
+    "featured": true
+  },
+  {
+    "id": 6,
+    "name": "Mashmallow Candy De Perfum",
+    "brand": "Goumard",
+    "category": "ninos",
+    "price": 88000,
+    "stock": 30,
+    "description": "Suave como un abrazo. Algodón limpio, vainilla tenue y flores blancas para los más pequeños. Fórmula sin alcohol, segura para todo tipo de piel.",
+    "notes": [
+      "Algodón",
+      "Vainilla",
+      "Flor de azahar"
+    ],
+    "image": "assets/perfumes/Perfumkid.jpg",
+    "images": [
+      "assets/perfumes/Perfumkid.jpg"
+    ],
+    "size": "50ml",
+    "featured": false,
+       "musicMatch": {
+      "enabled": true,
+      "song": "Nombre canción",
+      "artist": "Artista",
+      "spotifyEmbedUrl": "https://open.spotify.com/embed/track/199LDzwbUTc2wEroyRxhBM?"
+    }
+  },
+  {
+    "id": 7,
+    "name": "Vetiver Royal",
+    "brand": "Atelier Noctis",
+    "category": "hombre",
+    "price": 275000,
+    "stock": 0,
+    "description": "Un clásico reinventado. El vetiver se presenta limpio y sofisticado, acompañado de notas cítricas y una base amaderada que perdura todo el día.",
+    "notes": [
+      "Vetiver",
+      "Bergamota",
+      "Pachulí",
+      "Almizcle"
+    ],
+    "image": "assets/perfumes/vetiver-royal.svg",
+    "images": [
+      "assets/perfumes/vetiver-royal.svg"
+    ],
+    "size": "100ml",
+    "featured": false
+  },
+  {
+    "id": 8,
+    "name": "Amber Nuit",
+    "brand": "Maison Verlaine",
+    "category": "mujer",
+    "price": 335000,
+    "stock": 6,
+    "description": "Una fragancia oriental envolvente. Ámbar, vainilla de Madagascar y un corazón especiado de canela crean una estela cálida e inolvidable, ideal para la noche.",
+    "notes": [
+      "Ámbar",
+      "Vainilla",
+      "Canela",
+      "Pachulí"
+    ],
+    "image": "assets/perfumes/Amber.jpg",
+    "images": [
+      "assets/perfumes/Amber.jpg",
+      "assets/perfumes/Amber2.jpg"
+    ],
+    "size": "90ml",
+    "featured": true
+  },
+  {
+    "id": 9,
+    "name": "Minnie Le Perfum",
+    "brand": "Disney Fragrances",
+    "category": "ninos",
+    "price": 32000,
+    "stock": 18,
+    "description": "Para los aventureros pequeños. Una mezcla fresca de manzana verde, menta suave y un toque amaderado que evoca juegos al aire libre.",
+    "notes": [
+      "Manzana verde",
+      "Menta",
+      "Madera ligera"
+    ],
+    "image": "assets/perfumes/Minie.jpeg",
+    "images": [
+      "assets/perfumes/Minie.jpeg"
+    ],
+    "size": "50ml",
+    "featured": false
+  },
+  {
+    "id": 10,
+    "name": "Cuir de Soie",
+    "brand": "Atelier Noctis",
+    "category": "hombre",
+    "price": 320000,
+    "stock": 9,
+    "description": "Cuero suave envuelto en seda. Una composición sofisticada que combina cuero italiano, azafrán e iris, para el hombre que entiende la sutileza del lujo.",
+    "notes": [
+      "Cuero",
+      "Azafrán",
+      "Iris",
+      "Sándalo"
+    ],
+    "image": "assets/perfumes/cuir-de-soie.svg",
+    "images": [
+      "assets/perfumes/cuir-de-soie.svg",
+      "assets/perfumes/cuir-de-soie-2.svg"
+    ],
+    "size": "100ml",
+    "featured": false
+  },
+  {
+    "id": 11,
+    "name": "Pivoine Éclat",
+    "brand": "Di lunga darata",
+    "category": "mujer",
+    "price": 305000,
+    "stock": 14,
+    "description": "La peonía en su máximo esplendor. Notas frescas y afrutadas se entrelazan con un fondo de musgo blanco, perfecta para quienes buscan elegancia luminosa.",
+    "notes": [
+      "Peonía",
+      "Frambuesa",
+      "Musgo blanco",
+      "Almizcle"
+    ],
+    "image": "assets/perfumes/Eclant.jpg",
+    "images": [
+      "assets/perfumes/Eclant.jpg",
+      "assets/perfumes/Eclan2.jpg"
+    ],
+    "size": "90ml",
+    "featured": false
+  },
+  {
+    "id": 12,
+    "name": "Ocean Le perfum Kids",
+    "brand": "Petit ",
+    "category": "ninos",
+    "price": 28000,
+    "stock": 22,
+    "description": "Fresca como la brisa marina. Notas acuáticas y cítricas suaves, formulada especialmente para la piel sensible de los niños.",
+    "notes": [
+      "Notas marinas",
+      "Limón",
+      "Almizcle suave"
+    ],
+    "image": "assets/perfumes/Ocean3.jpg",
+    "images": [
+      "assets/perfumes/Ocean.jpg",
+      "assets/perfumes/Ocean2.jpg"
+    ],
+    "size": "50ml",
+    "featured": false,
+       "musicMatch": {
+      "enabled": true,
+      "song": "Nombre canción",
+      "artist": "Artista",
+      "spotifyEmbedUrl": "https://open.spotify.com/embed/track/4i5L7KbZZ9ygJrZFNlc4hI?"
+    }
+  },
+  {
+    "id": 13,
+    "name": "Test Perfume",
+    "brand": "BenDiez",
+    "category": "ninos",
+    "price": 0,
+    "stock": 1,
+    "description": "Fresca como la brisa marina. Notas acuáticas y cítricas suaves, formulada especialmente para la piel sensible de los niños.",
+    "notes": [
+      "Heroe",
+      "Dulce",
+      "Almizcle suave"
+    ],
+    "image": "assets/perfumes/ocean-breeze.svg",
+    "images": [
+      "assets/perfumes/ocean-breeze.svg"
+    ],
+    "size": "150ml",
+    "featured": true,
+    "nuevo": true
+  },
+  {
+    "id": 14,
+    "name": "EDT ROMANCE",
+    "brand": "Floratta",
+    "category": "mujer",
+    "price": 159900,
+    "stock": 1,
+    "description": "Perfume para mujer Floratta romance de verano es una fragancia femenina con la dosis justa de dulzura e inspirada en flores y frutas tropicales con un frescor intenso como un romance de verano.",
+    "notes": [
+      "Dulce",
+      "Elegante",
+      " Amizcle suave"
+    ],
+    "image": "assets/perfumes/Perfume.jpg",
+    "images": [
+      "assets/perfumes/Perfume.jpg"
+    ],
+    "size": "75ml",
+    "featured": true,
+    "nuevo": true
+  },
+  {
+    "id": 15,
+    "name": "Pacco Robanne 1Million",
+    "brand": "Toillete",
+    "category": "hombre",
+    "price": 165900,
+    "stock": 10,
+    "description": "Bon Apetit, el aroma de la seduccion , seduce a cualquier dama con esta fragancia",
+    "notes": [
+      "Dulce",
+      "Elegante",
+      " Amizcle suave"
+    ],
+    "image": "assets/perfumes/Pacorobanne.webp",
+    "images": [
+      "assets/perfumes/Pacorobanne.webp"
+    ],
+    "size": "100ml",
+    "featured": true,
+    "nuevo": true,
+       "musicMatch": {
+      "enabled": true,
+      "song": "Nombre canción",
+      "artist": "Artista",
+      "spotifyEmbedUrl": "https://open.spotify.com/embed/track/66VUoVkD0BgZ3HjyK1t111?"
+    }
+  },
+  {
+    "id": 16,
+    "name": "African Sunrise",
+    "brand": "Botica",
+    "category": "mujer",
+    "price": 177900,
+    "stock": 1,
+    "description": "Perfume de mujer Descubre el nuevo perfume African Sunrise mujer de Botica 214, una línea inspirada en la exploración y la aventura, que ahora te invita a vivir un viaje en pareja increíble. ",
+    "notes": [
+      "Dulce",
+      "Elegante",
+      " Amizcle suave"
+    ],
+    "image": "assets/perfumes/Botica.jpg",
+    "images": [
+      "assets/perfumes/Botica.jpg"
+    ],
+    "size": "75ml",
+    "featured": true,
+    "nuevo": true
+  },
+  {
+    "id": 17,
+    "name": "FLEUR ECLIPSE",
+    "brand": "Floratta",
+    "category": "mujer",
+    "price": 189900,
+    "stock": 1,
+    "description": "Perfume de mujer Floratta Fleur D’Éclipse es un perfume para mujer floral sorprendente. Se inspira en el singular aroma de la flor de Osmanto y cómo se transforma durante el punto más alto de un eclipse solar. ",
+    "notes": [
+      "Dulce",
+      "Elegante",
+      " Amizcle suave"
+    ],
+    "image": "assets/perfumes/ECLIPSE.jpg",
+    "images": [
+      "assets/perfumes/ECLIPSE.jpg"
+    ],
+    "size": "75ml",
+    "featured": true,
+    "nuevo": true
+  },
+  {
+    "id": 18,
+    "name": " Red EDET",
+    "brand": "Floratta",
+    "category": "mujer",
+    "price": 159900,
+    "stock": 1,
+    "description": "Perfumes para mujer La fragancia femenina de Floratta Red EDT está inspirada en la flor de Vermont Apple está inspirada en la flor de Vermont Apple. La fragancia aporta la delicadeza de la flor del manzano y la dulzura de la fruta.",
+    "notes": [
+      "Dulce",
+      "Elegante",
+      " Amizcle suave"
+    ],
+    "image": "assets/perfumes/RED.jpg",
+    "images": [
+      "assets/perfumes/RED.jpg"
+    ],
+    "size": "75ml",
+    "featured": true,
+    "nuevo": true
+  },
+  {
+    "id": 19,
+    "name": " Bleu EDET",
+    "brand": "Malbec",
+    "category": "hombre",
+    "price": 159900,
+    "stock": 1,
+    "description": "Perfumes para mujer La fragancia femenina de Floratta Red EDT está inspirada en la flor de Vermont Apple está inspirada en la flor de Vermont Apple. La fragancia aporta la delicadeza de la flor del manzano y la dulzura de la fruta.",
+    "notes": [
+      "Dulce",
+      "Elegante",
+      " Amizcle suave"
+    ],
+    "image": "assets/perfumes/BLEU.jpg",
+    "images": [
+      "assets/perfumes/BLEU.jpg"
+    ],
+    "size": "75ml",
+    "featured": true,
+    "nuevo": true
+  },
+  {
+    "id": 20,
+    "name": " Scandal",
+    "brand": "Jean Paul Gaultier",
+    "category": "mujer",
+    "price": 159900,
+    "stock": 30,
+    "description": "Perfumes para mujer La fragancia femenina de Floratta Red EDT está inspirada en la flor de Vermont Apple está inspirada en la flor de Vermont Apple. La fragancia aporta la delicadeza de la flor del manzano y la dulzura de la fruta.",
+    "notes": [
+      "Dulce",
+      "Elegante",
+      " Amizcle suave"
+    ],
+    "image": "assets/perfumes/Scandal.webp",
+    "images": [
+      "assets/perfumes/Scandal.webp",
+      "assets/perfumes/Scandal.webp",
+      "assets/perfumes/Scandal.webp"
+    ],
+    "size": "75ml",
+    "featured": true,
+    "nuevo": true
+  },
+  {
+    "id": 20,
+    "name": " YumYum",
+    "brand": "Lataffa",
+    "category": "mujer",
+    "price": 159900,
+    "stock": 30,
+    "description": "Perfumes para mujer La fragancia femenina de Floratta Red EDT está inspirada en la flor de Vermont Apple está inspirada en la flor de Vermont Apple. La fragancia aporta la delicadeza de la flor del manzano y la dulzura de la fruta.",
+    "notes": [
+      "Dulce",
+      "Elegante",
+      " Amizcle suave"
+    ],
+    "image": "assets/perfumes/Scandal.webp",
+    "images": [
+      "assets/perfumes/Scandal.webp",
+      "assets/perfumes/Scandal.webp",
+      "assets/perfumes/Scandal.webp"
+    ],
+    "size": "75ml",
+    "featured": true,
+    "nuevo": true,
+    "musicMatch": {
+      "enabled": true,
+      "song": "Dont Cry",
+      "artist": "Guns N Roses",
+      "spotifyEmbedUrl": "https://open.spotify.com/embed/track/2N2yrmodOnVF10mKvItC9P?"
+    }
+  }
+]

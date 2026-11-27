@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bgB" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D4A5A0"/>
+      <stop offset="100%" stop-color="#C9A876"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="#F5F0E8"/>
+  <rect width="800" height="500" fill="url(#bgB)" opacity="0.12"/>
+  <circle cx="200" cy="250" r="3" fill="#C9A876"/>
+  <circle cx="600" cy="150" r="3" fill="#D4A5A0"/>
+  <circle cx="700" cy="380" r="3" fill="#C9A876"/>
+  <path d="M100 400 C250 250, 550 250, 700 100" stroke="#C9A876" stroke-width="1.5" fill="none" opacity="0.4"/>
+  <text x="400" y="260" font-family="Georgia, serif" font-size="28" fill="#1A1820" text-anchor="middle" letter-spacing="4" font-style="italic">Nuestros Valores</text>
+</svg>

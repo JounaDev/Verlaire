@@ -1,0 +1,752 @@
+
+/* ============================================================
+   VERLAIRE — LUXURY MOTION SYSTEM
+   Premium animations for images, buttons, cards & cart
+   Designed to complement the Noir / Ivory / Gold / Rose palette
+   ============================================================ */
+
+:root {
+  --vl-motion-fast: 180ms;
+  --vl-motion: 420ms;
+  --vl-motion-slow: 760ms;
+  --vl-ease: cubic-bezier(.22, 1, .36, 1);
+  --vl-ease-soft: cubic-bezier(.16, 1, .3, 1);
+  --vl-ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+
+  --vl-gold: #C9A876;
+  --vl-rose: #D4A5A0;
+  --vl-ivory: #F5F0E8;
+  --vl-noir: #0E0D0F;
+
+  --vl-glow-gold: rgba(201, 168, 118, .32);
+  --vl-glow-rose: rgba(212, 165, 160, .22);
+  --vl-shadow-luxury:
+    0 18px 55px rgba(14, 13, 15, .14),
+    0 3px 16px rgba(201, 168, 118, .08);
+}
+
+/* ============================================================
+   01 — GLOBAL MOTION
+   ============================================================ */
+
+@keyframes vl-fade-up {
+  from { opacity: 0; transform: translate3d(0, 22px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes vl-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes vl-scale-in {
+  from { opacity: 0; transform: scale(.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes vl-luxury-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(.985);
+    filter: blur(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes vl-gold-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,118,0); }
+  50% { box-shadow: 0 0 0 8px rgba(201,168,118,.08), 0 0 28px rgba(201,168,118,.12); }
+}
+
+@keyframes vl-shimmer {
+  from { transform: translateX(-120%) skewX(-18deg); }
+  to   { transform: translateX(220%) skewX(-18deg); }
+}
+
+@keyframes vl-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes vl-cart-bump {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.16) rotate(-3deg); }
+  65% { transform: scale(.96) rotate(2deg); }
+  100% { transform: scale(1); }
+}
+
+@keyframes vl-badge-pop {
+  0% { opacity: 0; transform: scale(.55); }
+  70% { transform: scale(1.12); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes vl-ring {
+  0% { transform: scale(.8); opacity: .7; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+
+/* ============================================================
+   02 — SCROLL / ENTRANCE HELPERS
+   ============================================================ */
+
+.vl-reveal {
+  animation: vl-luxury-reveal .9s var(--vl-ease) both;
+}
+
+.vl-reveal-fast {
+  animation: vl-fade-up .6s var(--vl-ease) both;
+}
+
+.vl-reveal-scale {
+  animation: vl-scale-in .7s var(--vl-ease) both;
+}
+
+.vl-delay-1 { animation-delay: 80ms; }
+.vl-delay-2 { animation-delay: 160ms; }
+.vl-delay-3 { animation-delay: 240ms; }
+.vl-delay-4 { animation-delay: 320ms; }
+.vl-delay-5 { animation-delay: 400ms; }
+.vl-delay-6 { animation-delay: 480ms; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .vl-stagger > * {
+    animation: vl-fade-up .7s var(--vl-ease) both;
+  }
+
+  .vl-stagger > *:nth-child(1) { animation-delay: 60ms; }
+  .vl-stagger > *:nth-child(2) { animation-delay: 120ms; }
+  .vl-stagger > *:nth-child(3) { animation-delay: 180ms; }
+  .vl-stagger > *:nth-child(4) { animation-delay: 240ms; }
+  .vl-stagger > *:nth-child(5) { animation-delay: 300ms; }
+  .vl-stagger > *:nth-child(6) { animation-delay: 360ms; }
+  .vl-stagger > *:nth-child(7) { animation-delay: 420ms; }
+  .vl-stagger > *:nth-child(8) { animation-delay: 480ms; }
+}
+
+/* ============================================================
+   03 — LUXURY IMAGE SYSTEM
+   ============================================================ */
+
+.vl-image-luxury {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.vl-image-luxury img {
+  display: block;
+  width: 100%;
+  transform: scale(1.001);
+  transition:
+    transform 1.15s var(--vl-ease),
+    filter 700ms var(--vl-ease);
+}
+
+.vl-image-luxury::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    linear-gradient(
+      120deg,
+      transparent 0%,
+      rgba(255,255,255,.05) 42%,
+      rgba(201,168,118,.12) 50%,
+      rgba(255,255,255,.04) 58%,
+      transparent 100%
+    );
+  transform: translateX(-120%) skewX(-18deg);
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.vl-image-luxury:hover img {
+  transform: scale(1.055);
+  filter: saturate(1.04) contrast(1.015);
+}
+
+.vl-image-luxury:hover::after {
+  opacity: 1;
+  animation: vl-shimmer 1.15s var(--vl-ease) forwards;
+}
+
+/* Product image: elegant zoom without looking like a template */
+.product-image,
+.product-card-image,
+.product-img {
+  overflow: hidden;
+}
+
+.product-image img,
+.product-card-image img,
+.product-img img {
+  transition:
+    transform 900ms var(--vl-ease),
+    filter 700ms ease;
+}
+
+.product-image:hover img,
+.product-card-image:hover img,
+.product-img:hover img {
+  transform: scale(1.045);
+  filter: brightness(1.025) saturate(1.035);
+}
+
+/* Floating perfume effect */
+.vl-float-image {
+  animation: vl-float 5s ease-in-out infinite;
+}
+
+/* ============================================================
+   04 — PREMIUM CARD MOTION
+   ============================================================ */
+
+.value-card,
+.testimonial-card,
+.category-card,
+.benefit-card,
+.music-card {
+  transition:
+    transform 500ms var(--vl-ease),
+    box-shadow 500ms var(--vl-ease),
+    border-color 350ms ease,
+    background 450ms ease;
+  will-change: transform;
+}
+
+.value-card:hover,
+.testimonial-card:hover,
+.benefit-card:hover,
+.music-card:hover {
+  transform: translateY(-7px);
+  box-shadow: var(--vl-shadow-luxury);
+}
+
+.category-card {
+  overflow: hidden;
+}
+
+.category-card:hover {
+  transform: translateY(-8px);
+  box-shadow:
+    0 24px 70px rgba(14,13,15,.16),
+    0 0 0 1px rgba(201,168,118,.18);
+}
+
+.category-card img {
+  transition: transform 1s var(--vl-ease);
+}
+
+.category-card:hover img {
+  transform: scale(1.06);
+}
+
+/* ============================================================
+   05 — BUTTONS / CTA
+   ============================================================ */
+
+.btn-primary,
+.btn-gold,
+.btn-outline {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform var(--vl-motion) var(--vl-ease),
+    box-shadow var(--vl-motion) var(--vl-ease),
+    border-color var(--vl-motion) ease,
+    color var(--vl-motion) ease,
+    background var(--vl-motion) ease;
+  will-change: transform;
+}
+
+.btn-primary::before,
+.btn-gold::before,
+.btn-outline::before {
+  content: "";
+  position: absolute;
+  top: -40%;
+  bottom: -40%;
+  left: -80%;
+  width: 42%;
+  z-index: -1;
+  transform: skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.20),
+    transparent
+  );
+  transition: none;
+}
+
+.btn-primary:hover,
+.btn-gold:hover,
+.btn-outline:hover {
+  transform: translateY(-3px);
+}
+
+.btn-primary:hover,
+.btn-gold:hover {
+  box-shadow:
+    0 12px 30px rgba(201,168,118,.18),
+    0 2px 8px rgba(14,13,15,.12);
+}
+
+.btn-primary:hover::before,
+.btn-gold:hover::before,
+.btn-outline:hover::before {
+  animation: vl-shimmer 850ms var(--vl-ease) forwards;
+}
+
+.btn-primary:active,
+.btn-gold:active,
+.btn-outline:active {
+  transform: translateY(0) scale(.975);
+  transition-duration: 100ms;
+}
+
+/* Gold luxury button */
+.btn-gold:hover {
+  border-color: rgba(201,168,118,.9);
+  box-shadow:
+    0 0 0 1px rgba(201,168,118,.14),
+    0 14px 38px rgba(201,168,118,.20);
+}
+
+/* Keyboard accessibility */
+.btn-primary:focus-visible,
+.btn-gold:focus-visible,
+.btn-outline:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid rgba(201,168,118,.85);
+  outline-offset: 4px;
+}
+
+/* ============================================================
+   06 — CART / BAG MICROINTERACTIONS
+   ============================================================ */
+
+.cart-button,
+.cart-icon,
+.shopping-cart,
+.cart-trigger,
+[data-cart-trigger] {
+  transition:
+    transform 350ms var(--vl-ease),
+    color 250ms ease,
+    filter 350ms ease;
+}
+
+.cart-button:hover,
+.cart-icon:hover,
+.shopping-cart:hover,
+.cart-trigger:hover,
+[data-cart-trigger]:hover {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 5px 12px rgba(201,168,118,.22));
+}
+
+/* Add this class with JS after adding an item */
+.cart-bump {
+  animation: vl-cart-bump 520ms var(--vl-ease-spring);
+}
+
+/* Cart count */
+.cart-count,
+.cart-badge,
+[data-cart-count] {
+  transform-origin: center;
+}
+
+.cart-count.is-updated,
+.cart-badge.is-updated,
+[data-cart-count].is-updated {
+  animation: vl-badge-pop 480ms var(--vl-ease-spring);
+}
+
+/* Elegant pulse around cart after purchase */
+.cart-success-ring {
+  position: relative;
+}
+
+.cart-success-ring::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 1px solid rgba(201,168,118,.45);
+  border-radius: inherit;
+  pointer-events: none;
+  animation: vl-ring 800ms var(--vl-ease) forwards;
+}
+
+/* ============================================================
+   07 — CART DRAWER / MODAL
+   ============================================================ */
+
+.cart-drawer,
+.cart-modal,
+.cart-panel,
+[data-cart-drawer] {
+  animation: vl-luxury-reveal .55s var(--vl-ease) both;
+  box-shadow:
+    -20px 0 70px rgba(14,13,15,.16),
+    0 0 0 1px rgba(201,168,118,.08);
+}
+
+.cart-item,
+.cart-product,
+[data-cart-item] {
+  transition:
+    background 300ms ease,
+    transform 400ms var(--vl-ease),
+    border-color 300ms ease;
+}
+
+.cart-item:hover,
+.cart-product:hover,
+[data-cart-item]:hover {
+  transform: translateX(-3px);
+  background: rgba(201,168,118,.045);
+}
+
+.cart-item img,
+.cart-product img,
+[data-cart-item] img {
+  transition: transform 600ms var(--vl-ease);
+}
+
+.cart-item:hover img,
+.cart-product:hover img,
+[data-cart-item]:hover img {
+  transform: scale(1.035);
+}
+
+/* Quantity controls */
+.cart-quantity button,
+.quantity-button,
+.qty-button {
+  transition:
+    transform 220ms var(--vl-ease-spring),
+    background 220ms ease,
+    color 220ms ease,
+    border-color 220ms ease;
+}
+
+.cart-quantity button:hover,
+.quantity-button:hover,
+.qty-button:hover {
+  transform: scale(1.08);
+}
+
+.cart-quantity button:active,
+.quantity-button:active,
+.qty-button:active {
+  transform: scale(.92);
+}
+
+/* ============================================================
+   08 — FORM / INPUT POLISH
+   ============================================================ */
+
+input,
+textarea,
+select {
+  transition:
+    border-color 300ms ease,
+    box-shadow 350ms var(--vl-ease),
+    background 350ms ease,
+    transform 300ms var(--vl-ease);
+}
+
+input:hover,
+textarea:hover,
+select:hover {
+  border-color: rgba(201,168,118,.42);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  transform: translateY(-1px);
+  box-shadow:
+    0 0 0 3px rgba(201,168,118,.08),
+    0 8px 24px rgba(14,13,15,.06);
+}
+
+/* ============================================================
+   09 — TOAST / SUCCESS
+   ============================================================ */
+
+.toast {
+  animation:
+    vl-fade-up .55s var(--vl-ease) both,
+    vl-gold-pulse 2.2s ease 450ms 1;
+}
+
+.toast.success,
+.toast.is-success,
+[data-toast="success"] {
+  border-color: rgba(201,168,118,.38);
+}
+
+/* ============================================================
+   10 — WHATSAPP FLOAT / FLOATING ACTION
+   ============================================================ */
+
+.whatsapp-float {
+  transition:
+    transform 400ms var(--vl-ease),
+    box-shadow 400ms var(--vl-ease);
+}
+
+.whatsapp-float:hover {
+  transform: translateY(-6px) scale(1.035);
+  box-shadow:
+    0 16px 40px rgba(14,13,15,.18),
+    0 0 0 7px rgba(201,168,118,.06);
+}
+
+.whatsapp-float:active {
+  transform: scale(.95);
+}
+
+/* ============================================================
+   11 — LINKS / NAVIGATION
+   ============================================================ */
+
+.site-header a,
+.site-nav a,
+nav a {
+  transition:
+    color 250ms ease,
+    opacity 250ms ease,
+    transform 300ms var(--vl-ease);
+}
+
+.site-nav a:hover,
+nav a:hover {
+  transform: translateY(-1px);
+}
+
+/* Luxury underline */
+.vl-link {
+  position: relative;
+  text-decoration: none;
+}
+
+.vl-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 100%;
+  height: 1px;
+  transform: scaleX(0);
+  transform-origin: right;
+  background: linear-gradient(90deg, var(--vl-gold), var(--vl-rose));
+  transition: transform 450ms var(--vl-ease);
+}
+
+.vl-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ============================================================
+   12 — HERO / PREMIUM ATMOSPHERE
+   ============================================================ */
+
+.hero {
+  isolation: isolate;
+}
+
+.hero img {
+  transition:
+    transform 1.6s var(--vl-ease),
+    filter 1s ease;
+}
+
+.hero:hover img {
+  transform: scale(1.012);
+}
+
+.vl-hero-glow {
+  position: relative;
+}
+
+.vl-hero-glow::before {
+  content: "";
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  top: 10%;
+  right: 5%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(201,168,118,.13),
+    rgba(212,165,160,.05) 38%,
+    transparent 70%
+  );
+  filter: blur(25px);
+  animation: vl-float 7s ease-in-out infinite;
+}
+
+/* ============================================================
+   13 — SCROLL CUE
+   ============================================================ */
+
+.vl-scroll-cue {
+  animation: vl-fade-in 1s ease 1s both;
+}
+
+.vl-scroll-cue::after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 34px;
+  margin: 10px auto 0;
+  background: linear-gradient(
+    to bottom,
+    var(--vl-gold),
+    transparent
+  );
+  animation: vl-float 1.8s ease-in-out infinite;
+}
+
+/* ============================================================
+   14 — PRODUCT PRICE / DETAILS
+   ============================================================ */
+
+.vl-price {
+  transition:
+    transform 350ms var(--vl-ease),
+    color 250ms ease;
+}
+
+.vl-product-card:hover .vl-price,
+.product-card:hover .vl-price {
+  transform: translateY(-2px);
+}
+
+.vl-product-card .vl-product-name,
+.product-card .product-name {
+  transition: color 300ms ease, transform 350ms var(--vl-ease);
+}
+
+.vl-product-card:hover .vl-product-name,
+.product-card:hover .product-name {
+  transform: translateX(2px);
+}
+
+/* ============================================================
+   15 — MAGNETIC-STYLE ELEMENT
+   ============================================================ */
+
+.vl-magnetic {
+  transition:
+    transform 450ms var(--vl-ease),
+    box-shadow 450ms var(--vl-ease);
+}
+
+.vl-magnetic:hover {
+  transform: translateY(-4px);
+}
+
+/* ============================================================
+   16 — GLASS HIGHLIGHT
+   ============================================================ */
+
+.glass-surface,
+.glass-dark,
+.vl-glass-motion {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.glass-surface::before,
+.glass-dark::before,
+.vl-glass-motion::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+  background:
+    linear-gradient(
+      115deg,
+      transparent 20%,
+      rgba(255,255,255,.07) 48%,
+      rgba(201,168,118,.08) 51%,
+      transparent 75%
+    );
+  transform: translateX(-80%);
+  transition: opacity 300ms ease;
+}
+
+.glass-surface:hover::before,
+.glass-dark:hover::before,
+.vl-glass-motion:hover::before {
+  opacity: 1;
+  animation: vl-shimmer 1.25s var(--vl-ease) forwards;
+}
+
+/* ============================================================
+   17 — MOBILE OPTIMIZATION
+   ============================================================ */
+
+@media (max-width: 768px) {
+  .value-card:hover,
+  .testimonial-card:hover,
+  .category-card:hover,
+  .benefit-card:hover,
+  .music-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .vl-image-luxury:hover img,
+  .category-card:hover img,
+  .product-image:hover img,
+  .product-card-image:hover img {
+    transform: scale(1.025);
+  }
+
+  .vl-hero-glow::before {
+    width: 240px;
+    height: 240px;
+    filter: blur(18px);
+  }
+
+  .btn-primary:hover,
+  .btn-gold:hover,
+  .btn-outline:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* ============================================================
+   18 — REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}

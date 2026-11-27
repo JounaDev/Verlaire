@@ -1,0 +1,1215 @@
+/* ============================================================
+   NAVBAR.CSS — NEOGLASS LUXURY
+   ------------------------------------------------------------
+   Navbar fija · Glassmorphism · Ivory / Noir / Gold
+   Compatible con .navbar.scrolled / .navbar.solid
+   ============================================================ */
+
+
+/* ============================================================
+   ROOT / VARIABLES LOCALES
+   ============================================================ */
+
+.navbar {
+  --nav-glass-light: rgba(245, 240, 232, 0.08);
+  --nav-glass-solid: rgba(245, 240, 232, 0.78);
+  --nav-border-light: rgba(245, 240, 232, 0.16);
+  --nav-border-solid: rgba(14, 13, 15, 0.08);
+
+  --nav-highlight: rgba(255, 255, 255, 0.18);
+  --nav-shadow-glass:
+    0 8px 35px rgba(14, 13, 15, 0.08),
+    0 2px 10px rgba(14, 13, 15, 0.04);
+
+  --nav-shadow-solid:
+    0 12px 40px rgba(14, 13, 15, 0.10),
+    0 2px 12px rgba(14, 13, 15, 0.05);
+
+  --nav-blur: blur(22px) saturate(150%);
+  --nav-transition:
+    background-color var(--transition-medium),
+    backdrop-filter var(--transition-medium),
+    -webkit-backdrop-filter var(--transition-medium),
+    box-shadow var(--transition-medium),
+    border-color var(--transition-medium),
+    transform var(--transition-medium);
+
+  isolation: isolate;
+}
+
+
+/* ============================================================
+   NAVBAR BASE
+   ============================================================ */
+
+/* ============================================================
+   NAVBAR BASE — COMPLETAMENTE TRANSPARENTE
+   ============================================================ */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: var(--navbar-height);
+
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+
+  /* TOTALMENTE TRANSPARENTE */
+  background: transparent;
+
+  border-bottom: 1px solid transparent;
+
+  /* SIN GLASS MIENTRAS ESTÁ ARRIBA */
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+
+  box-shadow: none;
+
+  transition: var(--nav-transition);
+
+  will-change:
+    background-color,
+    backdrop-filter,
+    box-shadow;
+}
+
+
+/* ============================================================
+   GLASS HIGHLIGHT
+   ------------------------------------------------------------
+   Reflejo superior extremadamente sutil.
+   ============================================================ */
+
+.navbar::before {
+  content: '';
+
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(255, 255, 255, 0.025) 45%,
+      transparent 100%
+    );
+
+  opacity: 0;
+
+  transition: opacity var(--transition-medium);
+
+  z-index: -1;
+}
+
+
+/* ============================================================
+   GOLD AMBIENT GLOW
+   ============================================================ */
+
+.navbar::after {
+  content: '';
+
+  position: absolute;
+
+  left: 8%;
+  right: 8%;
+  bottom: -1px;
+
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(198, 166, 91, 0.00) 10%,
+      rgba(198, 166, 91, 0.35) 50%,
+      rgba(198, 166, 91, 0.00) 90%,
+      transparent 100%
+    );
+
+  opacity: 0;
+
+  transition:
+    opacity var(--transition-medium),
+    transform var(--transition-medium);
+
+  transform: scaleX(0.75);
+
+  pointer-events: none;
+
+  z-index: 2;
+}
+
+
+/* ============================================================
+   SCROLLED / SOLID STATE
+   ============================================================ */
+
+.navbar.scrolled,
+.navbar.solid {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.021),
+      rgba(255, 255, 255, 0)
+    );
+
+  backdrop-filter: var(--nav-blur);
+  -webkit-backdrop-filter: var(--nav-blur);
+
+  border-bottom:
+    1px solid var(--nav-border-solid);
+
+  box-shadow: var(--nav-shadow-solid);
+}
+
+.navbar.scrolled::before,
+.navbar.solid::before {
+  opacity: 1;
+}
+
+.navbar.scrolled::after,
+.navbar.solid::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+
+/* ============================================================
+   INNER CONTAINER
+   ============================================================ */
+
+.navbar-inner {
+  position: relative;
+
+  width: 100%;
+  max-width: var(--max-width);
+
+  height: 100%;
+
+  margin: 0 auto;
+
+  padding:
+    0
+    var(--space-md);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: var(--space-md);
+}
+
+
+/* ============================================================
+   LOGO
+   ============================================================ */
+
+.nav-logo {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+
+  letter-spacing: 0.1em;
+
+  color: var(--color-ivory);
+
+  white-space: nowrap;
+
+  transition:
+    color var(--transition-medium),
+    transform var(--transition-fast),
+    text-shadow var(--transition-medium);
+
+  z-index: 3;
+}
+
+
+/* Logo hover */
+
+.nav-logo:hover {
+  transform: translateY(-1px);
+
+  text-shadow:
+    0 0 20px rgba(198, 166, 91, 0.18);
+}
+
+
+/* Logo accent */
+
+.nav-logo span {
+  color: var(--color-gold);
+
+  transition:
+    color var(--transition-medium),
+    text-shadow var(--transition-medium);
+}
+
+.nav-logo:hover span {
+  text-shadow:
+    0 0 18px rgba(198, 166, 91, 0.45);
+}
+
+
+/* Scrolled */
+
+.navbar.scrolled .nav-logo,
+.navbar.solid .nav-logo {
+  color: var(--color-noir);
+}
+
+
+/* ============================================================
+   NAVIGATION LINKS CONTAINER
+   ============================================================ */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+
+  gap: clamp(
+    0.5rem,
+    1.2vw,
+    var(--space-md)
+  );
+
+  height: 100%;
+}
+
+
+/* ============================================================
+   NAVIGATION LINKS
+   ============================================================ */
+
+.nav-links a {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 38px;
+
+  padding:
+    0.4rem
+    0.7rem;
+
+  border-radius: 999px;
+
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+
+  text-transform: uppercase;
+
+  color: var(--color-ivory);
+
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+
+  overflow: hidden;
+}
+
+
+/* ============================================================
+   LINK GLASS HIGHLIGHT
+   ============================================================ */
+
+.nav-links a::before {
+  content: '';
+
+  position: absolute;
+  inset: 0;
+
+  border-radius: inherit;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.10),
+      transparent 60%
+    );
+
+  opacity: 0;
+
+  transition: opacity var(--transition-fast);
+
+  pointer-events: none;
+}
+
+
+/* ============================================================
+   GOLD UNDERLINE
+   ============================================================ */
+
+.nav-links a::after {
+  content: '';
+
+  position: absolute;
+
+  left: 50%;
+  bottom: 3px;
+
+  width: 0;
+  height: 1px;
+
+  transform: translateX(-50%);
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      var(--color-gold),
+      transparent
+    );
+
+  box-shadow:
+    0 0 8px rgba(198, 166, 91, 0.45);
+
+  transition:
+    width var(--transition-fast),
+    opacity var(--transition-fast);
+
+  opacity: 0;
+}
+
+
+/* ============================================================
+   LINK HOVER
+   ============================================================ */
+
+.nav-links a:hover {
+  color: var(--color-gold);
+
+  background-color:
+    rgba(245, 240, 232, 0.07);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+
+  transform: translateY(-1px);
+}
+
+.nav-links a:hover::before {
+  opacity: 1;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 65%;
+  opacity: 1;
+}
+
+
+/* ============================================================
+   ACTIVE LINK
+   ============================================================ */
+
+.nav-links a.active {
+  color: var(--color-gold);
+
+  background:
+    rgba(198, 166, 91, 0.055);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+
+/* ============================================================
+   SCROLLED LINKS
+   ============================================================ */
+
+.navbar.scrolled .nav-links a,
+.navbar.solid .nav-links a {
+  color: var(--color-noir);
+}
+
+.navbar.scrolled .nav-links a:hover,
+.navbar.solid .nav-links a:hover {
+  color: var(--color-gold);
+
+  background:
+    rgba(14, 13, 15, 0.035);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.navbar.scrolled .nav-links a.active,
+.navbar.solid .nav-links a.active {
+  color: var(--color-gold);
+
+  background:
+    rgba(198, 166, 91, 0.08);
+}
+
+
+/* ============================================================
+   ACTIONS
+   ============================================================ */
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+
+  gap: var(--space-sm);
+
+  flex-shrink: 0;
+}
+
+
+/* ============================================================
+   CART BUTTON
+   ============================================================ */
+
+.nav-cart {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  border-radius: 50%;
+
+  color: var(--color-ivory);
+
+  background:
+    rgba(245, 240, 232, 0.045);
+
+  border:
+    1px solid rgba(245, 240, 232, 0.12);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  transition:
+    color var(--transition-medium),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+
+  overflow: visible;
+}
+
+
+/* Cart hover */
+
+.nav-cart:hover {
+  color: var(--color-gold);
+
+  background:
+    rgba(198, 166, 91, 0.09);
+
+  border-color:
+    rgba(198, 166, 91, 0.28);
+
+  box-shadow:
+    0 0 20px rgba(198, 166, 91, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+  transform:
+    translateY(-2px);
+}
+
+
+/* Cart active */
+
+.nav-cart:active {
+  transform:
+    translateY(0)
+    scale(0.94);
+}
+
+
+/* ============================================================
+   CART ICON
+   ============================================================ */
+
+.nav-cart svg {
+  width: 22px;
+  height: 22px;
+
+  stroke: currentColor;
+  fill: none;
+
+  stroke-width: 1.5;
+
+  transition:
+    transform var(--transition-fast),
+    filter var(--transition-fast);
+}
+
+.nav-cart:hover svg {
+  transform: scale(1.06);
+
+  filter:
+    drop-shadow(
+      0 0 5px
+      rgba(198, 166, 91, 0.35)
+    );
+}
+
+
+/* ============================================================
+   CART COUNT
+   ============================================================ */
+
+.cart-count {
+  position: absolute;
+
+  top: -2px;
+  right: -2px;
+
+  min-width: 18px;
+  height: 18px;
+
+  padding:
+    0 4px;
+
+  border-radius: 999px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--color-gold),
+      #b8944d
+    );
+
+  color: var(--color-noir);
+
+  font-size: 0.65rem;
+  font-weight: 600;
+
+  border:
+    2px solid rgba(14, 13, 15, 0.10);
+
+  box-shadow:
+    0 3px 10px rgba(14, 13, 15, 0.15),
+    0 0 12px rgba(198, 166, 91, 0.18);
+
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+
+/* Count hover */
+
+.nav-cart:hover .cart-count {
+  box-shadow:
+    0 3px 12px rgba(14, 13, 15, 0.18),
+    0 0 18px rgba(198, 166, 91, 0.35);
+}
+
+
+/* ============================================================
+   CART BUMP
+   ============================================================ */
+
+.cart-count.bump {
+  animation:
+    cart-bump 0.45s
+    cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes cart-bump {
+
+  0% {
+    transform:
+      scale(1)
+      rotate(0deg);
+  }
+
+  35% {
+    transform:
+      scale(1.42)
+      rotate(-4deg);
+  }
+
+  65% {
+    transform:
+      scale(1.18)
+      rotate(3deg);
+  }
+
+  100% {
+    transform:
+      scale(1)
+      rotate(0deg);
+  }
+}
+
+
+/* ============================================================
+   MOBILE TOGGLE
+   ============================================================ */
+
+.nav-toggle {
+  display: none;
+
+  position: relative;
+
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+
+  width: 42px;
+  height: 42px;
+
+  border-radius: 50%;
+
+  color: var(--color-ivory);
+
+  background:
+    rgba(245, 240, 232, 0.045);
+
+  border:
+    1px solid rgba(245, 240, 232, 0.12);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+
+/* Toggle hover */
+
+.nav-toggle:hover {
+  color: var(--color-gold);
+
+  background:
+    rgba(198, 166, 91, 0.08);
+
+  border-color:
+    rgba(198, 166, 91, 0.25);
+
+  box-shadow:
+    0 0 18px rgba(198, 166, 91, 0.08);
+}
+
+
+/* Toggle active */
+
+.nav-toggle:active {
+  transform: scale(0.94);
+}
+
+
+/* ============================================================
+   HAMBURGER LINES
+   ============================================================ */
+
+.nav-toggle span {
+  display: block;
+
+  width: 20px;
+  height: 1.5px;
+
+  border-radius: 999px;
+
+  background-color:
+    var(--color-ivory);
+
+  transition:
+    transform var(--transition-fast),
+    opacity var(--transition-fast),
+    background-color var(--transition-fast),
+    width var(--transition-fast);
+}
+
+.nav-toggle:hover span:nth-child(1) {
+  width: 23px;
+}
+
+.nav-toggle:hover span:nth-child(3) {
+  width: 23px;
+}
+
+
+/* ============================================================
+   SCROLLED TOGGLE
+   ============================================================ */
+
+.navbar.scrolled .nav-toggle span,
+.navbar.solid .nav-toggle span {
+  background-color:
+    var(--color-noir);
+}
+
+
+/* ============================================================
+   OPEN TOGGLE
+   ============================================================ */
+
+.nav-toggle.open {
+  color: var(--color-gold);
+
+  background:
+    rgba(198, 166, 91, 0.08);
+
+  border-color:
+    rgba(198, 166, 91, 0.25);
+}
+
+.nav-toggle.open span:nth-child(1) {
+  transform:
+    translateY(6.5px)
+    rotate(45deg);
+}
+
+.nav-toggle.open span:nth-child(2) {
+  opacity: 0;
+
+  transform:
+    scaleX(0);
+}
+
+.nav-toggle.open span:nth-child(3) {
+  transform:
+    translateY(-6.5px)
+    rotate(-45deg);
+}
+
+
+/* ============================================================
+   MOBILE MENU
+   ============================================================ */
+
+@media (max-width: 900px) {
+
+  /* ----------------------------------------------------------
+     NAVBAR
+     ---------------------------------------------------------- */
+
+  .navbar {
+    height: var(--navbar-height);
+
+    background:
+      rgba(14, 13, 15, 0.12);
+
+    backdrop-filter:
+      blur(18px)
+      saturate(140%);
+
+    -webkit-backdrop-filter:
+      blur(18px)
+      saturate(140%);
+
+    border-bottom:
+      1px solid rgba(245, 240, 232, 0.10);
+  }
+
+
+  .navbar.scrolled,
+  .navbar.solid {
+    background:
+      rgba(245, 240, 232, 0.84);
+
+    backdrop-filter:
+      blur(22px)
+      saturate(155%);
+
+    -webkit-backdrop-filter:
+      blur(22px)
+      saturate(155%);
+
+    border-bottom:
+      1px solid rgba(14, 13, 15, 0.08);
+  }
+
+
+  /* ----------------------------------------------------------
+     INNER
+     ---------------------------------------------------------- */
+
+  .navbar-inner {
+    padding:
+      0 var(--space-sm);
+
+    gap:
+      0.5rem;
+  }
+
+
+  /* ----------------------------------------------------------
+     LOGO
+     ---------------------------------------------------------- */
+
+  .nav-logo {
+    font-size:
+      clamp(
+        1.25rem,
+        5vw,
+        1.5rem
+      );
+
+    letter-spacing:
+      0.08em;
+  }
+
+
+  /* ----------------------------------------------------------
+     TOGGLE
+     ---------------------------------------------------------- */
+
+  .nav-toggle {
+    display: flex;
+  }
+
+
+  /* ----------------------------------------------------------
+     ACTIONS
+     ---------------------------------------------------------- */
+
+  .nav-actions {
+    gap:
+      0.35rem;
+  }
+
+
+  /* ----------------------------------------------------------
+     CART
+     ---------------------------------------------------------- */
+
+  .nav-cart {
+    width: 40px;
+    height: 40px;
+  }
+
+
+  /* ----------------------------------------------------------
+     NAV LINKS PANEL
+     ---------------------------------------------------------- */
+
+  .nav-links {
+    position: fixed;
+
+    top:
+      calc(var(--navbar-height) + 8px);
+
+    left: 10px;
+    right: 10px;
+
+    height: auto;
+
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 0;
+
+    padding:
+      0.45rem;
+
+    background:
+      linear-gradient(
+        135deg,
+        rgba(245, 240, 232, 0.91),
+        rgba(245, 240, 232, 0.78)
+      );
+
+    backdrop-filter:
+      blur(28px)
+      saturate(160%);
+
+    -webkit-backdrop-filter:
+      blur(28px)
+      saturate(160%);
+
+    border:
+      1px solid rgba(14, 13, 15, 0.08);
+
+    border-radius:
+      20px;
+
+    box-shadow:
+      0 18px 55px rgba(14, 13, 15, 0.15),
+      0 5px 20px rgba(14, 13, 15, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.55);
+
+    max-height: 0;
+
+    opacity: 0;
+
+    overflow: hidden;
+
+    transform:
+      translateY(-10px)
+      scale(0.98);
+
+    pointer-events: none;
+
+    transition:
+      max-height var(--transition-medium),
+      opacity var(--transition-fast),
+      transform var(--transition-medium),
+      padding var(--transition-medium);
+  }
+
+
+  /* ----------------------------------------------------------
+     OPEN MENU
+     ---------------------------------------------------------- */
+
+  .nav-links.open {
+    max-height:
+      calc(100vh - var(--navbar-height) - 28px);
+
+    opacity: 1;
+
+    padding:
+      0.45rem;
+
+    overflow-y: auto;
+
+    transform:
+      translateY(0)
+      scale(1);
+
+    pointer-events: auto;
+  }
+
+
+  /* ----------------------------------------------------------
+     MOBILE LINKS
+     ---------------------------------------------------------- */
+
+  .nav-links a {
+    width: 100%;
+
+    min-height: 52px;
+
+    justify-content: flex-start;
+
+    padding:
+      0.85rem 1rem;
+
+    color:
+      var(--color-noir) !important;
+
+    border-radius:
+      14px;
+
+    border:
+      1px solid transparent;
+
+    font-size:
+      0.78rem;
+
+    letter-spacing:
+      0.10em;
+
+    transition:
+      background-color var(--transition-fast),
+      color var(--transition-fast),
+      border-color var(--transition-fast),
+      transform var(--transition-fast);
+  }
+
+
+  /* ----------------------------------------------------------
+     MOBILE LINK HOVER
+     ---------------------------------------------------------- */
+
+  .nav-links a:hover {
+    color:
+      var(--color-gold) !important;
+
+    background:
+      rgba(198, 166, 91, 0.075);
+
+    border-color:
+      rgba(198, 166, 91, 0.12);
+
+    transform:
+      translateX(3px);
+  }
+
+
+  /* ----------------------------------------------------------
+     REMOVE DESKTOP UNDERLINE
+     ---------------------------------------------------------- */
+
+  .nav-links a::after {
+    display: none;
+  }
+
+  .nav-links a::before {
+    display: none;
+  }
+
+
+  /* ----------------------------------------------------------
+     ACTIVE MOBILE
+     ---------------------------------------------------------- */
+
+  .nav-links a.active {
+    color:
+      var(--color-gold) !important;
+
+    background:
+      rgba(198, 166, 91, 0.10);
+
+    border-color:
+      rgba(198, 166, 91, 0.14);
+
+    box-shadow:
+      inset 3px 0 0 var(--color-gold);
+  }
+
+
+  /* ----------------------------------------------------------
+     CART MOBILE
+     ---------------------------------------------------------- */
+
+  .nav-cart {
+    color:
+      var(--color-ivory) !important;
+  }
+
+  .navbar.scrolled .nav-cart,
+  .navbar.solid .nav-cart {
+    color:
+      var(--color-noir) !important;
+  }
+}
+
+
+/* ============================================================
+   SMALL MOBILE
+   ============================================================ */
+
+@media (max-width: 480px) {
+
+  .navbar-inner {
+    padding:
+      0 0.75rem;
+  }
+
+  .nav-logo {
+    font-size:
+      1.2rem;
+  }
+
+  .nav-cart,
+  .nav-toggle {
+    width: 38px;
+    height: 38px;
+  }
+
+  .nav-cart svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .cart-count {
+    min-width: 17px;
+    height: 17px;
+
+    font-size:
+      0.6rem;
+  }
+
+  .nav-links {
+    left: 7px;
+    right: 7px;
+
+    border-radius:
+      18px;
+  }
+}
+
+
+/* ============================================================
+   ACCESSIBILITY — REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .navbar,
+  .navbar *,
+  .navbar::before,
+  .navbar::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ============================================================
+   HIGH CONTRAST / FALLBACK
+   ============================================================ */
+
+@supports not (
+  backdrop-filter: blur(1px)
+) {
+
+  .navbar.scrolled,
+  .navbar.solid {
+    background:
+      rgba(245, 240, 232, 0.97);
+  }
+
+  .nav-links {
+    background:
+      rgba(245, 240, 232, 0.98);
+  }
+}
+
+
+/* ============================================================
+   SAFETY — TOUCH DEVICES
+   ============================================================ */
+
+@media (hover: none) {
+
+  .nav-logo:hover {
+    transform: none;
+    text-shadow: none;
+  }
+
+  .nav-links a:hover {
+    transform: none;
+  }
+
+  .nav-cart:hover {
+    transform: none;
+  }
+
+  .nav-toggle:hover span:nth-child(1),
+  .nav-toggle:hover span:nth-child(3) {
+    width: 20px;
+  }
+}
